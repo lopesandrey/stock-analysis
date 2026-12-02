@@ -1,0 +1,25 @@
+# Flask and extensions
+Flask==3.0.0
+Flask-Cors==4.0.0
+
+# HTTP requests
+requests==2.31.0
+
+# Scientific computing
+numpy==1.26.2
+
+# Environment variables
+python-dotenv==1.0.0
+
+# Authentication
+PyJWT>=2.8.0
+
+# AI Providers
+anthropic>=0.21.0
+
+# News search
+duckduckgo-search>=6.0.0
+feedparser>=6.0.0
+
+# For production (optional, uncomment to use)
+# gunicorn==21.2.0

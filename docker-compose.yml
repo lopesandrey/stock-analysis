@@ -1,0 +1,65 @@
+services:
+  # Backend Flask API
+  backend:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    container_name: graph-analysis-backend
+    ports:
+      - "9000:9000"
+    volumes:
+      - ./backend:/app
+      - backend-venv:/app/.venv
+    environment:
+      - FLASK_ENV=development
+      - FLASK_DEBUG=1
+    env_file:
+      - ./backend/.env
+    depends_on:
+      - postgres
+    networks:
+      - graph-network
+
+  # Frontend Next.js
+  frontend:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile
+    container_name: graph-analysis-frontend
+    ports:
+      - "8888:8888"
+    volumes:
+      - ./frontend:/app
+      - frontend-node-modules:/app/node_modules
+      - frontend-next:/app/.next
+    environment:
+      - NODE_ENV=development
+    depends_on:
+      - backend
+    networks:
+      - graph-network
+
+  # PostgreSQL (preparado para produção)
+  postgres:
+    image: postgres:16-alpine
+    container_name: graph-analysis-db
+    ports:
+      - "5432:5432"
+    environment:
+      POSTGRES_USER: graph_user
+      POSTGRES_PASSWORD: graph_secret
+      POSTGRES_DB: graph_analysis
+    volumes:
+      - postgres-data:/var/lib/postgresql/data
+    networks:
+      - graph-network
+
+volumes:
+  backend-venv:
+  frontend-node-modules:
+  frontend-next:
+  postgres-data:
+
+networks:
+  graph-network:
+    driver: bridge

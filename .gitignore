@@ -1,0 +1,145 @@
+# ========================================
+# B3 Stock Analysis - Git Ignore
+# ========================================
+
+# ==========================================
+# Environment
+# ==========================================
+.env
+.env.local
+.env.*.local
+*.env
+
+# ==========================================
+# Python
+# ==========================================
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+build/
+develop-eggs/
+dist/
+downloads/
+eggs/
+.eggs/
+lib/
+lib64/
+parts/
+sdist/
+var/
+wheels/
+*.egg-info/
+.installed.cfg
+*.egg
+venv/
+ENV/
+env/
+.venv/
+pip-log.txt
+pip-delete-this-directory.txt
+screenshots/
+
+# ==========================================
+# Node.js / Next.js
+# ==========================================
+node_modules/
+.next/
+out/
+.nuxt/
+.cache/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+.pnpm-debug.log*
+
+# ==========================================
+# IDE / Editor
+# ==========================================
+.idea/
+.vscode/
+*.swp
+*.swo
+*~
+.project
+.classpath
+.c9/
+*.launch
+.settings/
+*.sublime-workspace
+*.sublime-project
+
+# ==========================================
+# OS
+# ==========================================
+.DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+ehthumbs.db
+Thumbs.db
+*.bak
+
+# ==========================================
+# Logs
+# ==========================================
+*.log
+logs/
+backend.log
+frontend.log
+
+# ==========================================
+# Local scripts tracking
+# ==========================================
+.pids
+
+# ==========================================
+# Testing / Coverage
+# ==========================================
+coverage/
+.nyc_output/
+.coverage
+htmlcov/
+.tox/
+.pytest_cache/
+nosetests.xml
+coverage.xml
+*.cover
+.hypothesis/
+
+# ==========================================
+# Build artifacts
+# ==========================================
+*.exe
+*.dll
+*.so
+*.dylib
+*.class
+*.jar
+
+# ==========================================
+# Docker
+# ==========================================
+# Don't ignore Dockerfiles, but ignore build context caches
+.docker/
+
+# ==========================================
+# Turborepo
+# ==========================================
+.turbo/
+
+# ==========================================
+# Misc
+# ==========================================
+*.bak
+*.tmp
+*.temp
+*.orig
+
+# ==========================================
+# Local virtualenvs and SQLite data (generated at runtime)
+# ==========================================
+backend/venv*/
+backend/database/*.db

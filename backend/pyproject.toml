@@ -1,0 +1,30 @@
+[tool.poetry]
+name = "graph-analysis-backend"
+version = "1.0.0"
+description = "B3 Stock Analysis API - Flask backend"
+authors = ["Andrey Lopes"]
+package-mode = false
+
+[tool.poetry.dependencies]
+python = "^3.10"
+flask = "^3.0.0"
+flask-cors = "^4.0.0"
+requests = "^2.31.0"
+numpy = "^1.26.2"
+python-dotenv = "^1.0.0"
+pyjwt = "^2.8.0"
+anthropic = "^0.21.0"
+
+[tool.poetry.group.dev.dependencies]
+pytest = "^8.0.0"
+pytest-cov = "^4.1.0"
+
+[tool.poetry.group.prod.dependencies]
+gunicorn = "^21.2.0"
+
+[build-system]
+requires = ["poetry-core"]
+build-backend = "poetry.core.masonry.api"
+
+[tool.poetry.scripts]
+dev = "flask run --debug --port 5000"
